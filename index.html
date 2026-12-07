@@ -233,6 +233,21 @@ body.party .bubble,body.party .quick,body.party .send,body.party .tchat{display:
 .top{max-width:none;flex-wrap:nowrap}.top p{display:none}.top .score{flex-wrap:wrap;justify-content:flex-end}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .pill{padding:6px 12px}.top .pill b{font-size:20px}
 @media(max-width:1100px){.top{flex-wrap:wrap}}
 .table{grid-template-rows:auto 1fr auto}
+.table .mid{align-self:center}.melds{justify-content:center;align-content:center}.melds .hintx{width:100%;text-align:center}
+body.party .table{--cw:clamp(72px,min(9.5vw,16vh),160px)}body.party .mid{align-items:center}
+.table .face{width:clamp(64px,5.4vw,96px);height:clamp(64px,5.4vw,96px)}
+.table .who{font-size:clamp(17px,1.5vw,24px)}.seat{font-size:clamp(17px,1.5vw,24px)}.seat small{font-size:.7em}
+.narr .face{width:clamp(60px,4.8vw,84px)!important;height:clamp(60px,4.8vw,84px)!important}.narr small{font-size:clamp(12px,1vw,15px)}
+.bubble{font-size:clamp(16px,1.3vw,22px);max-width:min(440px,40vw);padding:10px 16px}
+.show .word{font-size:clamp(84px,13vw,220px)}
+.show .row{--cw:clamp(90px,min(11vw,19vh),185px);gap:14px}
+.show .sub{font-size:clamp(18px,1.8vw,30px);padding:8px 22px}
+.show .who2{font-size:clamp(20px,2vw,34px)}
+.show .combo{font-size:clamp(26px,3.5vw,52px)}
+.stamp{font-size:clamp(84px,14vw,230px)}
+.tbub{font-size:clamp(17px,1.5vw,26px);max-width:min(460px,42vw);padding:12px 18px}
+.toast{font-size:clamp(18px,1.6vw,28px);padding:10px 24px}
+.pile .lbl{font-size:clamp(13px,1vw,16px)}.meld small{font-size:clamp(12px,1vw,15px)}
 .top p{font-size:14px}
 .table .opp{gap:10px 14px}.table .face{width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px)}
 .status{font-size:clamp(16px,1.3vw,20px)}.act{min-height:clamp(44px,4.4vh,56px);font-size:clamp(15px,1.1vw,18px)}

@@ -20,7 +20,7 @@ button,input{font:inherit}button{cursor:pointer}
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.top h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.top h1{margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
 .top h1 span{color:var(--acc);display:inline-block;animation:beat 2.4s ease-in-out infinite}
 @keyframes beat{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.25)}86%{transform:scale(1)}92%{transform:scale(1.15)}}
 .top p{margin:0;color:var(--muted);font-size:15px}
@@ -37,7 +37,7 @@ button,input{font:inherit}button{cursor:pointer}
 .vol{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 .vol input{width:90px;accent-color:var(--acc)}
 </style>
-<header class="band" style="padding-bottom:0"><div class="wrap top">
+<header class="band" style="padding:10px clamp(8px,1.4vw,20px) 0"><div class="wrap top">
   <div><h1>Romi <span>♥</span></h1><p>Rummy clásico, tú contra Chepe. Primero en llegar a 100 gana.</p></div>
   <div class="score">
     <div class="pill" id="p0"><span class="pav" id="a0"></span><span id="n0">Tú</span> <b id="s0">0</b></div><div class="pill" id="p1"><span class="pav" id="a1"></span><span id="n1">Chepe</span> <b id="s1">0</b></div>
@@ -51,7 +51,7 @@ button,input{font:inherit}button{cursor:pointer}
 <style>
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:stretch}
 @media(max-width:1000px){.stage{grid-template-columns:1fr}}
-.table{position:relative;overflow:hidden;border-radius:28px;padding:clamp(14px,2.4vw,28px);color:#fff;background:var(--pat,none) 0 0/var(--patsz,160px) repeat,radial-gradient(ellipse at 50% 35%,var(--felt),var(--felt2) 75%);animation:drift 120s linear infinite;box-shadow:inset 0 0 0 6px var(--rim1,#5b3a22),inset 0 0 0 9px var(--rim2,#3d2615),inset 0 10px 40px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.18);display:grid;gap:18px;min-height:620px;--cw:clamp(48px,6vw,74px)}
+.table{position:relative;overflow:hidden;border-radius:28px;padding:clamp(14px,2.4vw,28px);color:#fff;background:var(--pat,none) 0 0/var(--patsz,160px) repeat,radial-gradient(ellipse at 50% 35%,var(--felt),var(--felt2) 75%);animation:drift 120s linear infinite;box-shadow:inset 0 0 0 6px var(--rim1,#5b3a22),inset 0 0 0 9px var(--rim2,#3d2615),inset 0 10px 40px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.18);display:grid;gap:18px;min-height:calc(100vh - 84px);min-height:calc(100dvh - 84px);--cw:clamp(56px,min(7.2vw,11.5vh),122px)}
 .table::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 50% 50%,rgba(255,240,190,.10),transparent 40%);animation:lamp 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes lamp{from{transform:translate(-8%,-6%)}to{transform:translate(8%,6%)}}
 .opp{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -81,10 +81,10 @@ button,input{font:inherit}button{cursor:pointer}
 .meld.fit{background:rgba(246,201,75,.22);box-shadow:0 0 0 2px var(--gold);animation:fit 1.2s ease-in-out infinite}
 @keyframes fit{50%{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(246,201,75,.6)}}
 </style>
-<main class="band" style="padding-top:16px"><div class="wrap stage">
+<main class="band" style="padding:10px clamp(8px,1.4vw,20px) 20px"><div class="wrap stage">
 <section class="table" id="table">
   <div class="opp" id="oppRow"><div class="who"><div class="face" id="face">C</div><div><span id="oppName">Chepe</span><br><small id="oppN" style="font-weight:400;opacity:.8">10 cartas</small></div></div>
-    <div class="bubble" id="bubble"></div><div class="backs" id="backs"></div></div>
+    <div class="bubble" id="bubble"></div><form class="tchat" id="tchat"><input id="tinp" placeholder="Dile algo a Chepe…" autocomplete="off" maxlength="120" aria-label="Mensaje para Chepe"><button>Enviar</button></form><div class="backs" id="backs"></div></div><div class="narr" id="narr"><div class="face" id="narrFace"></div><small>Chepe narra</small></div>
   <div class="mid">
     <div class="piles"><button class="pile" id="stock" aria-label="Robar del mazo"></button><button class="pile" id="disc" aria-label="Tomar del descarte"></button></div>
     <div class="melds" id="melds"></div>
@@ -171,7 +171,7 @@ button,input{font:inherit}button{cursor:pointer}
 .spark{position:absolute;z-index:16;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);pointer-events:none}
 .meld.hit{animation:hit .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hit{0%{transform:scale(1.18)}100%{transform:none}}
-body.party .bubble,body.party .quick,body.party .send{display:none}
+body.party .bubble,body.party .quick,body.party .send,body.party .tchat{display:none}
 .opp.on .face{box-shadow:0 0 0 4px var(--p1),0 0 24px var(--p1);border-radius:50%;animation:ring2 1.4s infinite}.seat.on .face{box-shadow:0 0 0 4px var(--p0),0 0 24px var(--p0);border-radius:50%;animation:ring2 1.4s infinite}
 .seat{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:500;padding:10px 0}.seat small{opacity:.8;font-weight:400}.seat .backs{margin-left:auto}
 .m.pl b,.m.c b{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
@@ -229,6 +229,24 @@ body.party .bubble,body.party .quick,body.party .send{display:none}
 .m.pl.p0 b{color:var(--p0)}.m.pl.p1 b{color:var(--p1)}
 .ph-card.ph-setup{margin:10px 0;max-width:none;padding:16px}.ph-setup .btn{width:100%;margin-top:14px;min-height:52px}
 .ph-wait{text-align:center}.ph-wait svg{width:96px;height:96px}
+.wrap.stage{max-width:none;display:block}aside.chat{display:none}
+.top{max-width:none;flex-wrap:nowrap}.top p{display:none}.top .score{flex-wrap:wrap;justify-content:flex-end}.top .btn{min-height:40px;padding:0 12px;font-size:14px}.top .pill{padding:6px 12px}.top .pill b{font-size:20px}
+@media(max-width:1100px){.top{flex-wrap:wrap}}
+.table{grid-template-rows:auto 1fr auto}
+.top p{font-size:14px}
+.table .opp{gap:10px 14px}.table .face{width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px)}
+.status{font-size:clamp(16px,1.3vw,20px)}.act{min-height:clamp(44px,4.4vh,56px);font-size:clamp(15px,1.1vw,18px)}
+.tchat{display:flex;gap:6px;margin-left:auto}.tchat input{width:min(240px,30vw);min-height:40px;font-size:15px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff}
+.tchat input::placeholder{color:rgba(255,255,255,.7)}.tchat button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.22);color:#fff;font-weight:600}
+.tchat+.backs{margin-left:10px}
+.narr{display:none;position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;flex-direction:column;align-items:center;gap:2px}
+body.party .narr{display:flex}.narr .face{width:52px;height:52px}.narr small{font-size:12px;opacity:.8}
+.tbub{position:absolute;z-index:26;max-width:min(320px,40vw);padding:10px 14px;border-radius:18px;background:#fff;color:#17201c;font-size:clamp(15px,1.15vw,18px);line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.3);pointer-events:none;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.tbub b{display:block;font-size:12px;opacity:.8}
+.tbub.a{transform:translate(-20%,-100%);border-bottom-left-radius:4px;transform-origin:0 100%}
+.tbub.r{border-top-left-radius:4px;transform-origin:0 0}
+.tbub.b{transform:translateX(-50%);border-top-left-radius:18px;transform-origin:50% 0}
+.tbub.out{opacity:0;transition:opacity .4s}
 .fly{position:fixed;z-index:50;pointer-events:none;margin:0}
 .stamp{position:absolute;left:50%;top:42%;z-index:20;pointer-events:none;font-weight:900;font-size:clamp(48px,9vw,110px);color:var(--pc,var(--gold));text-shadow:0 4px 0 var(--pcd,#8a5d0c),0 10px 30px rgba(0,0,0,.5);white-space:nowrap;animation:stamp 1.8s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes stamp{0%{transform:translate(-50%,-50%) scale(3) rotate(-14deg);opacity:0}18%{transform:translate(-50%,-50%) scale(1) rotate(-8deg);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-60%) scale(1) rotate(-8deg);opacity:0}}
@@ -1748,6 +1766,7 @@ const RE={good:['Gracias, mae. Usted tampoco juega nada mal.','Años de práctic
 function chat(who,text,snd=true,nm=''){const el=document.createElement('div');el.className='m '+(who==='c'||who==='u'||who==='sys'?who:'pl '+who);
   if(nm){const b=document.createElement('b');b.textContent=nm;el.appendChild(b)}el.appendChild(document.createTextNode(text));
   const box=$('msgs');box.appendChild(el);while(box.children.length>80)box.firstChild.remove();box.scrollTop=box.scrollHeight;if(who!=='sys'&&who!=='u'&&snd)sfx('msg');
+  if(S.mode==='party'&&(who==='p0'||who==='p1'))floatBubble(+who[1],text);else if(S.mode==='party'&&who==='c')floatBubble('c',text);
   if(S.mode==='party'||S.mode==='lobby'){S.chatLog.push({w:who,t:text,n:nm});S.chatLog=S.chatLog.slice(-40);push()}}
 function bubble(t){const b=$('bubble');b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function say(k,prob=1){if(Math.random()>prob)return;const t=pick(Q[k]);if(S.mode!=='party')bubble(t);chat('c',t,true,S.mode==='party'?'Chepe':'')}
@@ -1811,6 +1830,20 @@ async function celebrate(p,cs){const g=S.gen,kind=mType(cs),n=cs.length;S.combo=
   await wait(460);if(g!==S.gen)return false;land($('melds').lastElementChild,true);await wait(250);return g===S.gen}
 const meldEl=m=>$('melds').querySelector(`.meld[data-m="${S.melds.indexOf(m)}"]`);
 
+/* ---------- burbujas dentro de la mesa ---------- */
+const PCOL=['#2f7df6','#e2463b'];
+function seatAnchor(p){if(p==='c')return S.mode==='party'?$('narr'):$('face');if(p===1)return $('face');return document.querySelector('#me .seat .face')||document.querySelector('#me .status')}
+function floatBubble(key,text,nm){const tb=$('table'),a=seatAnchor(key);if(!tb||!a||!a.offsetParent)return;
+  tb.querySelectorAll(`.tbub[data-k="${key}"]`).forEach(x=>x.remove());
+  const tr=tb.getBoundingClientRect(),r=a.getBoundingClientRect(),b=document.createElement('div');b.className='tbub';b.dataset.k=key;
+  if(nm){const n=document.createElement('b');n.textContent=nm;b.appendChild(n)}b.appendChild(document.createTextNode(text));
+  if(key===0||key===1){b.style.background=PCOL[key];b.style.color='#fff'}
+  const place=key===1?'right':key==='c'&&S.mode==='party'?'below':'above';
+  if(place==='right'){b.style.left=(r.right-tr.left+12)+'px';b.style.top=(r.top-tr.top)+'px';b.classList.add('r')}
+  else if(place==='below'){b.style.left=(r.left-tr.left+r.width/2)+'px';b.style.top=(r.bottom-tr.top+10)+'px';b.classList.add('b')}
+  else{b.style.left=(r.left-tr.left+Math.min(r.width/2,40))+'px';b.style.top=(r.top-tr.top-10)+'px';b.classList.add('a')}
+  tb.appendChild(b);setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),400)},Math.min(9000,3200+text.length*60))}
+$('tchat').addEventListener('submit',e=>{e.preventDefault();const v=$('tinp').value.trim();if(!v)return;$('tinp').value='';chat('u',v);floatBubble(0,v);reply(v)});
 /* ---------- flujo del juego ---------- */
 function leaveRoom(){if(ROOM){try{if(isParty())ROOM.emit('state',Object.assign(pub(),{closed:true}))}catch(e){}const r=ROOM;ROOM=null;setTimeout(()=>{try{r.leave()}catch(e){}},500)}}
 function newGame(mode){leaveRoom();S={gen:(S.gen||0)+1,mode,names:mode==='demo'?['Piloto','Chepe']:['Tú','Chepe'],av:[mode==='demo'?3:MYAV,10],scores:[0,0],first:Math.random()<.5?0:1,log:[],sel:new Set(),chatLog:[]};
@@ -2126,7 +2159,7 @@ document.addEventListener('click',e=>{const t=e.target;if(document.body.classLis
 });
 const h0=(location.hash||'').match(/^#mesa-([a-z]{4})$/);
 chat('c','¡Hola! Soy Chepe. Aquí puede ver todo lo que digo… y contestarme si se atreve.',false);
-applyTheme();$('cFace').innerHTML=avSVG(10);if(h0)phoneInit(h0[1]);else showMenu();
+applyTheme();$('cFace').innerHTML=avSVG(10);$('narrFace').innerHTML=avSVG(10);if(h0)phoneInit(h0[1]);else showMenu();
 }
 </script>
 </body></html>
